@@ -985,6 +985,45 @@ function localizeBrandAndFooter(lang){
  const heroTitle=document.querySelector('#home .hero h1');
  if(heroTitle){const v=lang==='en'?'DAYAN · I CHING':'大衍 · 易占';if(heroTitle.textContent!==v){heroTitle.textContent=v;if(heroTitle.firstChild)heroTitle.firstChild.__dayanOriginal=v;}}
 }
+function localizeQuestionPanel(lang){
+ const panel=document.querySelector('#divination .panel');
+ if(!panel)return;
+ const labels=panel.querySelectorAll(':scope > .form-label');
+ const copy={
+  'en':{
+   heading:'Current Divination Question (Optional)',
+   promptLabel:'Add a specific question (optional)',
+   placeholder:'e.g. What is the current state of my relationship with this person, and is it suitable to develop further?',
+   hint:'Select a question category and specific topic first, then add context. The category guides the interpretation perspective; it does not change the classical text or the rules for selecting passages based on changing lines.'
+  },
+  'ja':{
+   heading:'今回の占問事項（任意）',
+   promptLabel:'具体的な質問を補足（任意）',
+   placeholder:'例：相手との現在の関係はどのような状態で、今後さらに発展させるのが適切でしょうか。',
+   hint:'まず占問の大分類と具体的な項目を選び、その後に背景を補足してください。分類は解釈の視点を定めるものであり、古典本文や変爻に応じた占辞の選択規則は変更しません。'
+  },
+  'zh-TW':{
+   heading:'本次占問事項（選填）',
+   promptLabel:'補充具體問題（選填）',
+   placeholder:'例如：我與對方目前的關係如何？未來是否適合進一步發展？',
+   hint:'請先選擇占問大類與具體事項，再補充背景。分類用於確定解讀角度，不會改變經典原文與變爻取辭規則。'
+  },
+  'zh-CN':{
+   heading:'本次占问事项（可选）',
+   promptLabel:'补充具体问题（选填）',
+   placeholder:'例如：我与对方目前的关系，未来是否适合进一步发展？',
+   hint:'先选择占问大类与具体事项，再补充背景。分类用于确定解读角度，不改变经典原文与变爻取辞规则。'
+  }
+ }[lang]||null;
+ if(!copy)return;
+ if(labels[0])labels[0].textContent=copy.heading;
+ if(labels[1])labels[1].textContent=copy.promptLabel;
+ const input=panel.querySelector('#question');
+ if(input)input.setAttribute('placeholder',copy.placeholder);
+ const hint=panel.querySelector(':scope > .hint');
+ if(hint)hint.textContent=copy.hint;
+}
+
 function applySiteLanguage(){
  const lang=document.getElementById('languageChoice')?.value||localStorage.getItem('dayan_language')||'zh-CN';
  document.documentElement.lang=lang;
@@ -1008,6 +1047,7 @@ function applySiteLanguage(){
    if(el.getAttribute(attr)!==value) el.setAttribute(attr,value);
   }
  });
+ localizeQuestionPanel(lang);
  localizeBrandAndFooter(lang);
   // Do not call renderStage here: MutationObserver watches its DOM updates.
  localizeDirectHexOptions(lang);
