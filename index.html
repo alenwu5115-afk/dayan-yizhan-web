@@ -1135,7 +1135,33 @@ var labels={
 "en":{about:"About Us",privacy:"Privacy Policy",contact:"Contact Us"},
 "ja":{about:"このサイトについて",privacy:"プライバシーポリシー",contact:"お問い合わせ"}
 };
-function render(){var l=document.getElementById("languageChoice")?.value||"zh-CN";["about","privacy","contact"].forEach(function(k){var t=document.getElementById(k+"Title"),b=document.getElementById(k+"Body");if(t)t.textContent=(labels[l]||labels["zh-CN"])[k];if(b)b.innerHTML=pages[k][1];});}
+function render(){
+var l=document.getElementById("languageChoice")?.value||"zh-CN";
+var body={
+"zh-CN":{
+about:"<h2>项目简介</h2><p>「大衍 · 易占」是面向公众的传统文化学习工具，以传统大衍筮法为基础，提供交互式占筮、卦象解读、经典文本参考及多语言界面。</p><h2>使用说明</h2><p>本网站内容用于传统文化学习与个人思考，不构成医疗、法律、财务、投资或其他专业意见，也不保证预测准确性。重要决定请结合事实与专业意见。</p>",
+privacy:"<h2>本地数据</h2><p>目前无需注册。占筮记录、语言偏好和同意选择保存在当前设备的浏览器本地存储中，不会由本网站自动上传至我们的服务器。清除浏览器数据或更换设备可能导致资料丢失，请定期导出备份。</p><h2>第三方服务</h2><p>网站及经典资料可能由 GitHub Pages、GitHub 原始文件服务或 jsDelivr 提供，相关服务可能按其自身政策处理技术日志。</p><h2>Cookie 与广告</h2><p>当前未接入网站分析或广告脚本，广告区域仅为版位预留，不加载广告。未来如接入广告服务，将更新本政策及同意管理方式。</p><p>最后更新：2026年12月11日。本政策说明当前产品实践，不构成法律意见。</p>",
+contact:"<h2>反馈渠道</h2><p>目前通过 GitHub Issues 接收网站故障、翻译问题、经典资料勘误及功能建议。提交时请说明问题页面、操作步骤和使用语言；附截图前请遮盖个人隐私信息。</p><p><a href='https://github.com/alenwu5115-afk/dayan-yizhan-web/issues' target='_blank' rel='noopener noreferrer'>前往 GitHub 提交反馈 →</a></p><h2>说明</h2><p>目前没有公开客服邮箱或即时客服渠道。反馈将由项目维护者视情况查看和处理。</p>"
+},
+"zh-TW":{
+about:"<h2>專案簡介</h2><p>「大衍 · 易占」是面向公眾的傳統文化學習工具，以傳統大衍筮法為基礎，提供互動式占筮、卦象解讀、經典文本參考及多語言介面。</p><h2>使用說明</h2><p>本網站內容用於傳統文化學習與個人思考，不構成醫療、法律、財務、投資或其他專業意見，也不保證預測準確性。重要決定請結合事實與專業意見。</p>",
+privacy:"<h2>本機資料</h2><p>目前無需註冊。占筮紀錄、語言偏好及同意選擇保存在目前裝置的瀏覽器本機儲存空間，不會由本網站自動上傳至我們的伺服器。清除瀏覽器資料或更換裝置可能導致資料遺失，請定期匯出備份。</p><h2>第三方服務</h2><p>網站及經典資料可能由 GitHub Pages、GitHub 原始檔案服務或 jsDelivr 提供，相關服務可能依其政策處理技術紀錄。</p><h2>Cookie 與廣告</h2><p>目前未接入網站分析或廣告程式，廣告區域僅為版位預留，不載入廣告。未來如接入廣告服務，將更新本政策及同意管理方式。</p><p>最後更新：2026年12月11日。本政策說明目前產品實務，不構成法律意見。</p>",
+contact:"<h2>回饋管道</h2><p>目前透過 GitHub Issues 接收網站故障、翻譯問題、經典資料勘誤及功能建議。請說明問題頁面、操作步驟及使用語言；附上截圖前請遮蔽個人資料。</p><p><a href='https://github.com/alenwu5115-afk/dayan-yizhan-web/issues' target='_blank' rel='noopener noreferrer'>前往 GitHub 提交回饋 →</a></p><h2>說明</h2><p>目前沒有公開客服電子郵件或即時客服管道。回饋將由專案維護者視情況查看及處理。</p>"
+},
+"en":{
+about:"<h2>About the project</h2><p>Dayan · I Ching is a traditional culture learning tool for the public. Based on the traditional Great Expansion divination method, it offers interactive divination, hexagram interpretation, classical-text references and a multilingual interface.</p><h2>How to use this site</h2><p>Content is provided for cultural learning and personal reflection. It is not medical, legal, financial, investment or other professional advice, and no prediction is guaranteed. Consider relevant facts and professional advice when making important decisions.</p>",
+privacy:"<h2>Local data</h2><p>No registration is currently required. Divination records, language preferences and consent choices are stored in local browser storage on your device. They are not automatically uploaded by this website to our server. Clearing browser data or changing devices may result in data loss, so export backups regularly.</p><h2>Third-party services</h2><p>This website and its classical-text data may be delivered through GitHub Pages, GitHub raw file services or jsDelivr. These providers may process technical logs under their own privacy policies.</p><h2>Cookies and advertising</h2><p>No website analytics or advertising scripts are currently connected. Advertising areas are placeholders only; no ads are loaded. If an advertising service is added in the future, this policy and the consent process will be updated.</p><p>Last updated: 11 December 2026. This policy describes current product practices and is not legal advice.</p>",
+contact:"<h2>Feedback and support</h2><p>GitHub Issues is currently used to receive bug reports, translation issues, corrections to classical sources and feature suggestions. Please include the affected page, steps to reproduce the issue and your interface language. Remove personal information from screenshots.</p><p><a href='https://github.com/alenwu5115-afk/dayan-yizhan-web/issues' target='_blank' rel='noopener noreferrer'>Submit feedback on GitHub →</a></p><h2>Contact availability</h2><p>There is currently no public support email address or live support channel. Feedback is reviewed by the project maintainer as time permits; a response time is not guaranteed.</p>"
+},
+"ja":{
+about:"<h2>プロジェクト概要</h2><p>「大衍・易占」は、伝統文化を学ぶための一般向けツールです。伝統的な大衍筮法を基礎とし、対話式の占筮、卦象の解釈、古典資料、多言語インターフェースを提供します。</p><h2>利用上の注意</h2><p>本サイトの内容は文化学習と個人的な考察を目的としています。医療、法律、財務、投資その他の専門的助言ではなく、予測の正確性を保証するものでもありません。重要な判断は事実や専門家の助言も踏まえて行ってください。</p>",
+privacy:"<h2>ローカルデータ</h2><p>現在、会員登録は不要です。占筮記録、言語設定、同意設定はお使いの端末のブラウザー内に保存され、本サイトから当方のサーバーへ自動送信されません。ブラウザーデータの削除や端末の変更により失われる場合があるため、定期的にバックアップをエクスポートしてください。</p><h2>第三者サービス</h2><p>本サイトおよび古典資料は、GitHub Pages、GitHub Raw ファイルサービス、jsDelivr などを通じて配信される場合があります。各サービスはそれぞれのプライバシーポリシーに従って技術ログを処理することがあります。</p><h2>Cookie と広告</h2><p>現在、アクセス解析や広告のスクリプトは導入していません。広告スペースは予約枠のみで、広告は読み込まれません。将来広告サービスを導入する場合、本ポリシーと同意管理方法を更新します。</p><p>最終更新日：2026年12月11日。本ポリシーは現在の運用を説明するものであり、法律上の助言ではありません。</p>",
+contact:"<h2>ご意見・お問い合わせ</h2><p>現在、GitHub Issues にて不具合、翻訳、古典資料の訂正、機能提案を受け付けています。該当ページ、再現手順、表示言語を記載してください。スクリーンショットを添付する場合は個人情報を隠してください。</p><p><a href='https://github.com/alenwu5115-afk/dayan-yizhan-web/issues' target='_blank' rel='noopener noreferrer'>GitHub でフィードバックを送信 →</a></p><h2>連絡方法について</h2><p>現在、公開サポートメールアドレスやリアルタイム窓口はありません。フィードバックはプロジェクト管理者が可能な範囲で確認しますが、返信を保証するものではありません。</p>"
+}
+};
+var d=body[l]||body["zh-CN"];
+["about","privacy","contact"].forEach(function(k){var t=document.getElementById(k+"Title"),b=document.getElementById(k+"Body");if(t)t.textContent=(labels[l]||labels["zh-CN"])[k];if(b)b.innerHTML=d[k];});
+}
 window.showPolicyPage=function(id){var el=document.getElementById(id);if(!el)return;document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});el.classList.add("active");window.scrollTo(0,0);};
 document.querySelectorAll(".footer [data-policy-link]").forEach(function(a){var k=a.getAttribute("data-policy-link");if(k==="about"||k==="privacy"||k==="contact"){a.onclick=function(e){e.preventDefault();window.showPolicyPage(k);};}});
 var lang=document.getElementById("languageChoice");if(lang)lang.addEventListener("change",render);
