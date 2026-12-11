@@ -1112,4 +1112,23 @@ document.getElementById("languageChoice").addEventListener("change",localize);lo
  if(typeof localizeBrandAndFooter==="function")localizeBrandAndFooter(document.getElementById("languageChoice").value);
 })();
 </script>
-</body></html>
+<script>
+(function(){
+var pages={
+about:["关于我们","<h2>项目简介</h2><p>「大衍 · 易占」是面向公众的传统文化学习工具，以传统大衍筮法为基础，提供交互式占筮、卦象解读、经典文本参考及多语言界面。</p><h2>使用说明</h2><p>本网站内容用于传统文化学习与个人思考，不构成医疗、法律、财务、投资或其他专业意见，也不保证预测准确性。</p>"],
+privacy:["隐私政策","<h2>本地数据</h2><p>目前无需注册。占筮记录、语言偏好和同意选择保存在当前设备的浏览器本地存储中，不会由本网站自动上传至我们的服务器。清除浏览器数据或更换设备可能导致资料丢失，请定期导出备份。</p><h2>第三方服务</h2><p>网站及经典资料可能由 GitHub Pages、GitHub 原始文件服务或 jsDelivr 提供，相关服务可能按其自身政策处理技术日志。</p><h2>Cookie 与广告</h2><p>当前未接入网站分析或广告脚本，广告区域仅为版位预留，不加载广告。未来如接入广告服务，将更新本政策及同意管理方式。</p><p class='legal-updated'>最后更新：2026年12月11日。本政策说明当前产品实践，不构成法律意见。</p>"],
+contact:["联系我们","<h2>反馈渠道</h2><p>目前通过 GitHub Issues 接收网站故障、翻译问题、经典资料勘误及功能建议。提交时请说明问题页面、操作步骤和使用语言；附截图前请遮盖个人隐私信息。</p><p><a href='https://github.com/alenwu5115-afk/dayan-yizhan-web/issues' target='_blank' rel='noopener noreferrer'>前往 GitHub 提交反馈 →</a></p><h2>说明</h2><p>目前没有公开客服邮箱或即时客服渠道。反馈将由项目维护者视情况查看和处理。</p>"]
+};
+var labels={
+"zh-CN":{about:"关于我们",privacy:"隐私政策",contact:"联系我们"},
+"zh-TW":{about:"關於我們",privacy:"隱私政策",contact:"聯絡我們"},
+"en":{about:"About Us",privacy:"Privacy Policy",contact:"Contact Us"},
+"ja":{about:"このサイトについて",privacy:"プライバシーポリシー",contact:"お問い合わせ"}
+};
+function render(){var l=document.getElementById("languageChoice")?.value||"zh-CN";["about","privacy","contact"].forEach(function(k){var t=document.getElementById(k+"Title"),b=document.getElementById(k+"Body");if(t)t.textContent=(labels[l]||labels["zh-CN"])[k];if(b)b.innerHTML=pages[k][1];});}
+window.showPolicyPage=function(id){var el=document.getElementById(id);if(!el)return;document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});el.classList.add("active");window.scrollTo(0,0);};
+document.querySelectorAll(".footer [data-policy-link]").forEach(function(a){var k=a.getAttribute("data-policy-link");if(k==="about"||k==="privacy"||k==="contact"){a.onclick=function(e){e.preventDefault();window.showPolicyPage(k);};}});
+var lang=document.getElementById("languageChoice");if(lang)lang.addEventListener("change",render);
+render();
+})();
+</script></body></html>
