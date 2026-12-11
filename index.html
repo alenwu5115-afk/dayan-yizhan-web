@@ -1198,13 +1198,14 @@ if(!saved){banner.classList.add("show");banner.setAttribute("aria-modal","true")
 else{banner.classList.remove("show");banner.setAttribute("aria-modal","false");}
 document.getElementById("cookieNecessary").onclick=()=>{document.getElementById("cookieAnalytics").checked=false;document.getElementById("cookieAds").checked=false;writeConsent("essential",false,false)};
 document.getElementById("cookieAccept").onclick=()=>{document.getElementById("cookieAnalytics").checked=true;document.getElementById("cookieAds").checked=true;writeConsent("all",true,true)};
-document.getElementById("cookieCustomize").onclick=()=>{document.getElementById("cookieExtra").hidden=false;document.getElementById("cookieAnalytics").focus()};
+function openCookieSettings(){const current=readConsent();document.getElementById("cookieAnalytics").checked=!!current?.analytics;document.getElementById("cookieAds").checked=!!current?.ads;document.getElementById("cookieExtra").hidden=false;banner.classList.add("show");banner.setAttribute("aria-modal","true");}
+document.getElementById("cookieCustomize").onclick=()=>{openCookieSettings();document.getElementById("cookieAnalytics").focus()};
 document.getElementById("cookieSave").onclick=()=>writeConsent("custom",document.getElementById("cookieAnalytics").checked,document.getElementById("cookieAds").checked);
 document.getElementById("cookieDismiss").onclick=()=>{banner.classList.remove("show");banner.setAttribute("aria-modal","false")};
-document.getElementById("cookieReopen").onclick=e=>{e.preventDefault();banner.classList.add("show");banner.setAttribute("aria-modal","true");};
+document.getElementById("cookieReopen").onclick=e=>{e.preventDefault();openCookieSettings();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&banner.classList.contains("show")){banner.classList.remove("show");banner.setAttribute("aria-modal","false")}});
 document.getElementById("languageChoice").addEventListener("change",()=>setTimeout(renderLegal,0));
-renderLegal();
+renderLegal();setTimeout(renderLegal,80);
 })();
 </script>
 </body></html>
