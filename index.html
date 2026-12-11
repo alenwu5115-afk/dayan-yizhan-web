@@ -1179,5 +1179,35 @@ if(reopen)reopen.addEventListener("click",function(){try{sessionStorage.removeIt
 try{if(sessionStorage.getItem(key)==="1"&&banner)banner.classList.remove("show");}catch(e){}
 function translateClose(){var l=document.getElementById("languageChoice")?.value||"zh-CN";if(!dismiss)return;var v=l==="en"?"Close":l==="ja"?"閉じる":l==="zh-TW"?"暫時關閉":"暂时关闭";dismiss.title=v;dismiss.setAttribute("aria-label",v);}
 var lang=document.getElementById("languageChoice");if(lang)lang.addEventListener("change",translateClose);translateClose();
+function cookieText(){
+ var l=document.getElementById("languageChoice")?.value||"zh-CN";
+ var t={
+ "zh-CN":{title:"Cookie 与隐私偏好",desc:"本网站使用浏览器本地存储保存语言设置与占筮记录。当前不加载广告或第三方广告追踪。",necessary:"仅必要",custom:"自定义",accept:"全部接受",analytics:"统计分析（当前未启用）",ads:"个性化广告（当前未启用）",save:"保存选择"},
+ "zh-TW":{title:"Cookie 與隱私偏好",desc:"本網站使用瀏覽器本機儲存保存語言設定與占筮紀錄。目前不載入廣告或第三方廣告追蹤。",necessary:"僅必要",custom:"自訂",accept:"全部接受",analytics:"統計分析（目前未啟用）",ads:"個人化廣告（目前未啟用）",save:"儲存選擇"},
+ "en":{title:"Cookie & Privacy Preferences",desc:"This site uses browser storage for language settings and divination records. No ads or third-party ad tracking are currently loaded.",necessary:"Essential only",custom:"Customize",accept:"Accept all",analytics:"Analytics (currently disabled)",ads:"Personalized ads (currently disabled)",save:"Save choices"},
+ "ja":{title:"Cookie とプライバシー設定",desc:"本サイトは言語設定と占筮記録の保存にブラウザーのローカルストレージを使用します。現在、広告や第三者広告トラッキングは読み込まれません。",necessary:"必須のみ",custom:"カスタマイズ",accept:"すべて許可",analytics:"アクセス解析（現在無効）",ads:"パーソナライズ広告（現在無効）",save:"設定を保存"}
+ }[l]||null;
+ if(!t)return;
+ [["cookieTitle","title"],["cookieDesc","desc"],["cookieNecessary","necessary"],["cookieCustomize","custom"],["cookieAccept","accept"],["cookieSave","save"]].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.textContent=t[x[1]];});
+ var a=document.querySelector("#cookieAnalytics")?.parentElement;if(a)a.lastChild.textContent=" "+t.analytics;
+ var b=document.querySelector("#cookieAds")?.parentElement;if(b)b.lastChild.textContent=" "+t.ads;
+}
+cookieText();
+var langChoice=document.getElementById("languageChoice");
+if(langChoice)langChoice.addEventListener("change",cookieText);
+var necessary=document.getElementById("cookieNecessary");
+var customize=document.getElementById("cookieCustomize");
+var accept=document.getElementById("cookieAccept");
+var save=document.getElementById("cookieSave");
+var extra=document.getElementById("cookieExtra");
+function saveConsent(choice){
+ try{localStorage.setItem("dayan_cookie_consent",JSON.stringify({choice:choice,analytics:false,ads:false,savedAt:new Date().toISOString()}));}catch(e){}
+ if(extra)extra.hidden=true;
+ closeTemporarily();
+}
+if(necessary)necessary.addEventListener("click",function(){saveConsent("necessary");});
+if(accept)accept.addEventListener("click",function(){saveConsent("all-accepted-no-optional-scripts-active");});
+if(customize)customize.addEventListener("click",function(){if(extra){extra.hidden=!extra.hidden;}});
+if(save)save.addEventListener("click",function(){saveConsent("custom");});
 })();
 </script></body></html>
